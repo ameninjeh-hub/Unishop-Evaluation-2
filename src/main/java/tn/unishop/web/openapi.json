@@ -1,0 +1,55 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "UniShop REST API",
+    "description": "API REST de gestion des produits de UniShop",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/UniShop",
+      "description": "Serveur local Tomcat"
+    }
+  ],
+  "paths": {
+    "/api/produits": {
+      "get": {
+        "summary": "Afficher tous les produits",
+        "operationId": "getProduits",
+        "responses": {
+          "200": {
+            "description": "Liste des produits récupérée avec succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Produit"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Produit": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "nom": { "type": "string", "example": "Ordinateur portable" },
+          "description": { "type": "string" },
+          "prix": { "type": "number", "format": "double", "example": 1899.0 },
+          "categorie": { "type": "string", "example": "Informatique" },
+          "stock": { "type": "integer", "example": 12 }
+        }
+      }
+    }
+  }
+}

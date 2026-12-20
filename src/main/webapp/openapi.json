@@ -1,0 +1,383 @@
+
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "UniShop API",
+    "description": "API REST de gestion des produits et des commandes UniShop",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/UniShop"
+    }
+  ],
+  "paths": {
+    "/api/produits": {
+      "get": {
+        "summary": "Afficher la liste des produits",
+        "operationId": "getProduits",
+        "responses": {
+          "200": {
+            "description": "Liste des produits récupérée avec succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Produit"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur serveur"
+          }
+        }
+      },
+      "post": {
+        "summary": "Ajouter un produit",
+        "operationId": "ajouterProduit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Produit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Produit ajouté avec succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Produit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Données invalides"
+          },
+          "500": {
+            "description": "Erreur serveur"
+          }
+        }
+      }
+    },
+    "/api/produits/{id}": {
+      "get": {
+        "summary": "Afficher un produit par son identifiant",
+        "operationId": "getProduitById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Produit trouvé",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Produit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Identifiant invalide"
+          },
+          "404": {
+            "description": "Produit introuvable"
+          },
+          "500": {
+            "description": "Erreur serveur"
+          }
+        }
+      },
+      "put": {
+        "summary": "Modifier un produit",
+        "operationId": "modifierProduit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Produit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Produit modifié avec succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Produit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Données ou identifiant invalides"
+          },
+          "404": {
+            "description": "Produit introuvable"
+          },
+          "500": {
+            "description": "Erreur serveur"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Supprimer un produit",
+        "operationId": "supprimerProduit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Produit supprimé avec succès"
+          },
+          "400": {
+            "description": "Identifiant invalide"
+          },
+          "404": {
+            "description": "Produit introuvable"
+          },
+          "500": {
+            "description": "Erreur serveur"
+          }
+        }
+      }
+    },
+    "/api/commandes": {
+      "get": {
+        "summary": "Afficher toutes les commandes",
+        "operationId": "getCommandes",
+        "responses": {
+          "200": {
+            "description": "Liste des commandes récupérée avec succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Commande"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur serveur"
+          }
+        }
+      },
+      "post": {
+        "summary": "Passer une nouvelle commande",
+        "operationId": "ajouterCommande",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NouvelleCommande"
+              },
+              "example": {
+                "nom": "Ali",
+                "email": "ali@gmail.com",
+                "produitId": 1,
+                "quantite": 2
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Commande enregistrée avec succès"
+          },
+          "400": {
+            "description": "Données invalides, produit introuvable ou stock insuffisant"
+          },
+          "500": {
+            "description": "Erreur serveur"
+          }
+        }
+      }
+    },
+    "/api/commandes/{id}": {
+      "get": {
+        "summary": "Afficher une commande par son identifiant",
+        "operationId": "getCommandeById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Commande trouvée",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Commande"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Identifiant invalide"
+          },
+          "404": {
+            "description": "Commande introuvable"
+          },
+          "500": {
+            "description": "Erreur serveur"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Produit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "prix": {
+            "type": "number"
+          },
+          "categorie": {
+            "type": "string"
+          },
+          "stock": {
+            "type": "integer"
+          }
+        }
+      },
+      "NouvelleCommande": {
+        "type": "object",
+        "required": [
+          "nom",
+          "email",
+          "produitId",
+          "quantite"
+        ],
+        "properties": {
+          "nom": {
+            "type": "string",
+            "example": "Ali"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "ali@gmail.com"
+          },
+          "produitId": {
+            "type": "integer",
+            "example": 1
+          },
+          "quantite": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 2
+          }
+        }
+      },
+      "Commande": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "clientId": {
+            "type": "integer"
+          },
+          "nomClient": {
+            "type": "string"
+          },
+          "emailClient": {
+            "type": "string"
+          },
+          "dateCommande": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "statut": {
+            "type": "string"
+          },
+          "montantTotal": {
+            "type": "number"
+          },
+          "lignes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LigneCommande"
+            }
+          }
+        }
+      },
+      "LigneCommande": {
+        "type": "object",
+        "properties": {
+          "produitId": {
+            "type": "integer"
+          },
+          "nomProduit": {
+            "type": "string"
+          },
+          "quantite": {
+            "type": "integer"
+          },
+          "prixUnitaire": {
+            "type": "number"
+          },
+          "sousTotal": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
